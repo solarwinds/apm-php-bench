@@ -1,5 +1,7 @@
 file_format: "1.0"
 
+log_level: ${OTEL_LOG_LEVEL:-warning}
+
 resource:
   attributes:
     - name: service.name

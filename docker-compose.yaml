@@ -202,6 +202,7 @@ services:
     container_name: php-fpm-apm-php-9-alpha-file
     logging: *logging-resource
     environment:
+      - OTEL_LOG_LEVEL=debug
       - OTEL_CONFIG_FILE=./apm.yaml
       - SW_APM_COLLECTOR=${SW_APM_COLLECTOR:-collector}
       - SW_APM_SERVICE_KEY=${SW_APM_TOKEN:-token}
