@@ -43,33 +43,30 @@ tracer_provider:
     - swo_response_time:           # swo response time span processor
     - batch:
         exporter:
-          console:
-#          otlp_http:
-#            endpoint: "https://otel.collector.na-01.cloud.solarwinds.com:443/v1/traces" # Currently PHP is working only with the /v1/traces, it might not be the case for other languages
-#            headers:
-#              - name: "Authorization"
-#                value: "Bearer ${SOLARWINDS_TOKEN}"
+          otlp_http:
+            endpoint: "http://otel-collector-apm-php-9-alpha-file:4318/v1/traces" # Currently PHP is working only with the /v1/traces, it might not be the case for other languages
+            headers:
+              - name: "Authorization"
+                value: "Bearer ${SW_APM_SERVICE_KEY}"
 
 meter_provider:
   readers:
     - periodic:
         exporter:
-          console:
-#          otlp_http:
-#            endpoint: "https://otel.collector.na-01.cloud.solarwinds.com:443/v1/metrics"
-#            headers:
-#              - name: "Authorization"
-#                value: "Bearer ${SOLARWINDS_TOKEN}"
-#            default_histogram_aggregation: "base2_exponential_bucket_histogram"
-#            temporality_preference: "delta"
+          otlp_http:
+            endpoint: "http://otel-collector-apm-php-9-alpha-file:4318/v1/metrics"
+            headers:
+              - name: "Authorization"
+                value: "Bearer ${SW_APM_SERVICE_KEY}"
+            default_histogram_aggregation: "base2_exponential_bucket_histogram"
+            temporality_preference: "delta"
 
 logger_provider:
   processors:
     - batch:
         exporter:
-          console:
-#          otlp_http:
-#            endpoint: "https://otel.collector.na-01.cloud.solarwinds.com:443/v1/logs"
-#            headers:
-#              - name: "Authorization"
-#                value: "Bearer ${SOLARWINDS_TOKEN}"
+          otlp_http:
+            endpoint: "http://otel-collector-apm-php-9-alpha-file:4318/v1/logs"
+            headers:
+              - name: "Authorization"
+                value: "Bearer ${SW_APM_SERVICE_KEY}"
