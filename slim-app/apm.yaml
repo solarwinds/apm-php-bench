@@ -10,4 +10,5 @@ resource:
 tracer_provider:
   processors:
     - batch:
-        console:
+        exporter:
+          console:
