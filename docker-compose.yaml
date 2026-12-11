@@ -202,7 +202,7 @@ services:
     container_name: php-fpm-apm-php-9-alpha-file
     logging: *logging-resource
     environment:
-      - OTEL_LOG_LEVEL=warning
+      - OTEL_LOG_LEVEL=warn
       - OTEL_SERVICE_NAME=apm-php-bench-php-fpm-apm-php-9-alpha-file
       - OTEL_CONFIG_FILE=./apm.yaml
       - SW_APM_COLLECTOR=${SW_APM_COLLECTOR:-collector}

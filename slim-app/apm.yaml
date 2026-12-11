@@ -1,6 +1,6 @@
 file_format: "1.0"
 
-log_level: ${OTEL_LOG_LEVEL:-warning}
+log_level: ${OTEL_LOG_LEVEL:-warn}
 
 disabled: ${OTEL_SDK_DISABLED:-false}
 
