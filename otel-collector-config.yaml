@@ -8,7 +8,7 @@ receivers:
   docker_stats:
 
 exporters:
-  otlphttp:
+  otlp_http:
     endpoint: ${env:OTEL_COLLECTOR}
     headers:
       Authorization: "Bearer ${env:API_TOKEN}"
@@ -20,12 +20,12 @@ service:
     traces:
       receivers: [ otlp/notls ]
       processors: [ batch ]
-      exporters: [ otlphttp ]
+      exporters: [ otlp_http ]
     metrics:
       receivers: [ otlp/notls, docker_stats ]
       processors: [ batch ]
-      exporters: [ otlphttp ]
+      exporters: [ otlp_http ]
     logs:
       receivers: [ otlp/notls ]
       processors: [ batch ]
-      exporters: [ otlphttp ]
+      exporters: [ otlp_http ]
