@@ -6,7 +6,7 @@ FROM php:8.4-fpm-alpine
 
 COPY --from=composer_build /usr/bin/composer /usr/local/bin/composer
 
-RUN apk add $PHPIZE_DEPS
+RUN apk add $PHPIZE_DEPS libtool
 
 RUN wget https://github.com/php/pie/releases/latest/download/pie.phar
 RUN chmod +x pie.phar

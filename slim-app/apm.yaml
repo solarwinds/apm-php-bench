@@ -1,0 +1,63 @@
+file_format: "1.0"
+
+log_level: ${OTEL_LOG_LEVEL:-warn}
+
+disabled: ${OTEL_SDK_DISABLED:-false}
+
+resource:
+  attributes:
+    - name: service.name
+      value: ${OTEL_SERVICE_NAME:-apm-php-bench-php-fpm-apm-php-9-alpha-file}
+  attributes_list: ${OTEL_RESOURCE_ATTRIBUTES}
+  detection/development: # /development properties may not be supported in all SDKs
+    detectors:
+      - composer:        # from otel
+      - host:            # from otel
+      - process:         # from otel
+      - swo_k8s:         # swo k8s detector
+      - swo_apm:         # swo SW_APM_SERVICE_KEY detector
+      - swo_uams:        # uams client detector
+      - service:         # from otel
+
+propagator:
+  composite:
+    - baggage:           # from otel
+    - tracecontext:      # from otel
+    - swo_tracestate:     # swo trace state propagator
+    - swo_xtraceoptions:     # swo xtrace options propagator
+
+distribution:
+  opentelemetry_php/development:
+    response_propagator/development:
+      composite:
+        - swo_xtrace:                # swo xtrace response
+        - swo_xtraceoptionsresponse: # swo xtrace options response
+
+tracer_provider:
+  sampler:
+    swo_http:
+      service_key: ${SW_APM_SERVICE_KEY:-token}
+      collector: ${SW_APM_COLLECTOR:-"apm.collector.na-01.st-ssp.solarwinds.com"}
+
+  processors:
+    - swo_response_time:           # swo response time span processor
+    - batch:
+        exporter:
+          otlp_http:
+            endpoint: "http://otel-collector-apm-php-9-alpha-file:4318/v1/traces" # Currently PHP is working only with the /v1/traces, it might not be the case for other languages
+
+meter_provider:
+  readers:
+    - periodic:
+        exporter:
+          otlp_http:
+            endpoint: "http://otel-collector-apm-php-9-alpha-file:4318/v1/metrics"
+            default_histogram_aggregation: "base2_exponential_bucket_histogram"
+            temporality_preference: "delta"
+
+logger_provider:
+  processors:
+    - batch:
+        exporter:
+          otlp_http:
+            endpoint: "http://otel-collector-apm-php-9-alpha-file:4318/v1/logs"
